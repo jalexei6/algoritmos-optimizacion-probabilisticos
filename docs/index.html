@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algoritmos de Optimización y Probabilísticos — Terrones Medina Jorvinks Alexei</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Reveal.js 5.1.0 CSS & Highlight Light -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-light.min.css" />
+
+  <!-- Sistema visual PPTX personalizado -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Barra de navegación superior fija sutil -->
+  <nav class="top-nav" aria-label="Navegación principal">
+    <button class="top-nav-btn active" data-h="0" style="--nav-color:#0F766E">Inicio</button>
+    <button class="top-nav-btn" data-h="2" style="--nav-color:#0F766E">1. B&amp;B (#38)</button>
+    <button class="top-nav-btn" data-h="3" style="--nav-color:#B45309">2. Las Vegas (#42)</button>
+    <button class="top-nav-btn" data-h="4" style="--nav-color:#1D4ED8">3. Miller-Rabin (#45)</button>
+    <button class="top-nav-btn" data-h="5" style="--nav-color:#B45309">4. Karger (#44)</button>
+    <button class="top-nav-btn" data-h="6" style="--nav-color:#0B192C">Comparativa &amp; Quiz</button>
+  </nav>
+
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ================================================================
+           H0: PORTADA (#0B192C)
+           ================================================================ -->
+      <section class="theme-home theme-cover" data-background-color="#0B192C">
+        <div class="cover-grid">
+          <div class="cover-left">
+            <div class="cover-eyebrow">EXPOSICIÓN INTERACTIVA · ANÁLISIS Y DISEÑO DE ALGORITMOS</div>
+            <h1>Algoritmos de Optimización y Probabilísticos</h1>
+
+            <div class="cover-pill-row">
+              <span class="cover-amber-pill">Unidades III &amp; IV · N.° 10</span>
+              <span class="cover-meta-inline">4 algoritmos · simuladores en vivo y fórmulas KaTeX</span>
+            </div>
+
+            <p class="cover-subtitle">
+              De la búsqueda exacta con cotas deterministas a los algoritmos aleatorizados exactos y de Monte Carlo con garantías matemáticas verificables.
+            </p>
+
+            <div class="cover-topic-grid">
+              <button class="topic-card-nav" data-h="2" style="--card-accent:#2DD4BF">
+                <span class="topic-num">TEMA 1 · #38</span>
+                <span class="topic-name">Ramificación y Poda (B&amp;B)</span>
+                <span class="topic-tag">Optimización exacta · Simulador de árbol</span>
+              </button>
+              <button class="topic-card-nav" data-h="3" style="--card-accent:#F59E0B">
+                <span class="topic-num">TEMA 2 · #42</span>
+                <span class="topic-name">Algoritmo de Las Vegas</span>
+                <span class="topic-tag">Probabilístico exacto · Carrera Quicksort</span>
+              </button>
+              <button class="topic-card-nav" data-h="4" style="--card-accent:#60A5FA">
+                <span class="topic-num">TEMA 3 · #45</span>
+                <span class="topic-name">Test de Miller-Rabin</span>
+                <span class="topic-tag">Aritmética modular · Laboratorio BigInt</span>
+              </button>
+              <button class="topic-card-nav" data-h="5" style="--card-accent:#F59E0B">
+                <span class="topic-num">TEMA 4 · #44</span>
+                <span class="topic-name">Algoritmo de Karger (Min-Cut)</span>
+                <span class="topic-tag">Monte Carlo en grafos · Contracción SVG</span>
+              </button>
+            </div>
+
+            <div class="cover-author-block">
+              <div class="cover-author-line">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span><strong>Estudiante (N.° 10):</strong> Terrones Medina Jorvinks Alexei</span>
+              </div>
+              <div class="cover-author-line">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>Sílabo: Unidades III y IV (Semanas 9, 14, 15–16) · Controles: → Avanzar · O Mapa · S Notas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cover-right">
+            <div class="cover-circle">
+              <svg viewBox="0 0 260 260" fill="none" aria-hidden="true">
+                <!-- Puntos decorativos sutiles -->
+                <circle cx="42" cy="54" r="3.5" fill="#F59E0B" />
+                <circle cx="218" cy="196" r="4" fill="#2DD4BF" />
+                <circle cx="34" cy="176" r="3" fill="#CBD5E1" opacity="0.7" />
+                <!-- Aristas del árbol de búsqueda y grafo -->
+                <line x1="130" y1="52" x2="72" y2="114" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" />
+                <line x1="130" y1="52" x2="188" y2="114" stroke="#64748B" stroke-width="2.5" stroke-dasharray="5 5" />
+                <line x1="72" y1="114" x2="46" y2="178" stroke="#64748B" stroke-width="2.5" stroke-dasharray="5 5" />
+                <line x1="72" y1="114" x2="104" y2="178" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" />
+                <line x1="104" y1="178" x2="188" y2="114" stroke="#60A5FA" stroke-width="2" opacity="0.6" />
+                <line x1="104" y1="178" x2="164" y2="194" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" />
+                <!-- Nodos -->
+                <circle cx="130" cy="52" r="16" fill="#0F766E" stroke="#2DD4BF" stroke-width="3" />
+                <circle cx="72" cy="114" r="14" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2.5" />
+                <circle cx="188" cy="114" r="13" fill="#1E293B" stroke="#F59E0B" stroke-width="2.5" />
+                <line x1="181" y1="107" x2="195" y2="121" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="195" y1="107" x2="181" y2="121" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="46" cy="178" r="11" fill="#1E293B" stroke="#94A3B8" stroke-width="2" />
+                <circle cx="104" cy="178" r="14" fill="#0F766E" stroke="#2DD4BF" stroke-width="3" />
+                <circle cx="164" cy="194" r="18" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3" />
+                <!-- Check dentro del nodo óptimo -->
+                <path d="M157 194l5 5 9-10" stroke="#0B192C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Tarjeta flotante superior con ondas de probabilidad -->
+                <rect x="148" y="24" width="90" height="44" rx="10" fill="#FFFFFF" />
+                <line x1="165" y1="41" x2="165" y2="51" stroke="#0F766E" stroke-width="3" stroke-linecap="round" />
+                <line x1="174" y1="35" x2="174" y2="57" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" />
+                <line x1="183" y1="32" x2="183" y2="60" stroke="#0F766E" stroke-width="3" stroke-linecap="round" />
+                <line x1="192" y1="38" x2="192" y2="54" stroke="#B45309" stroke-width="3" stroke-linecap="round" />
+                <line x1="201" y1="34" x2="201" y2="58" stroke="#0F766E" stroke-width="3" stroke-linecap="round" />
+                <line x1="210" y1="40" x2="210" y2="52" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" />
+                <line x1="219" y1="43" x2="219" y2="49" stroke="#0F766E" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="cover-caption-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>«De cotas deterministas a certeza probabilística»</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Bienvenidos. Soy Terrones Medina Jorvinks Alexei (N.° 10). Esta presentación interactiva cubre los 4 algoritmos asignados en el orden exacto de la lista: Branch & Bound (#38), Las Vegas (#42), Miller-Rabin (#45) y Karger (#44). Cada tema desarrolla teoría, funcionamiento, usos, aplicación real, justificación en el sílabo y un simulador interactivo en vivo.
+        </aside>
+      </section>
+
+      <!-- ================================================================
+           H1: TAXONOMÍA DEL SÍLABO (SLIDE 2)
+           ================================================================ -->
+      <section class="theme-home">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow"><span class="eyebrow-num">01</span><span class="eyebrow-cat">VISIÓN GENERAL · TAXONOMÍA</span></span>
+            <h2>Cuatro estrategias frente a la complejidad computacional</h2>
+          </div>
+          <span class="topic-pill">Unidades III &amp; IV</span>
+        </div>
+
+        <div class="grid-3 grow-fill">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-big kpi-teal">100 %</div>
+              <div class="kpi-meta">#38 Ramificación y Poda (B&amp;B)</div>
+            </div>
+            <div class="kpi-divider"></div>
+            <div>
+              <div class="kpi-title">Determinista exacto</div>
+              <p class="kpi-desc">No usa azar. Garantiza el óptimo global explorando un árbol de estados y podando ramas dominadas mediante cotas.</p>
+            </div>
+            <div class="kpi-pill pill-teal">Unidad III (Sem. 9) &amp; IV (Sem. 14)</div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-big kpi-amber">E[T]</div>
+              <div class="kpi-meta">#42 Algoritmo de Las Vegas</div>
+            </div>
+            <div class="kpi-divider"></div>
+            <div>
+              <div class="kpi-title">Probabilístico exacto</div>
+              <p class="kpi-desc">Usa aleatoriedad interna para esquivar entradas adversarias. <em>Nunca miente</em>: el resultado siempre es 100 % exacto.</p>
+            </div>
+            <div class="kpi-pill pill-amber">Unidad IV (Semanas 15–16)</div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-big kpi-blue">&le; 4⁻ᵏ</div>
+              <div class="kpi-meta">#45 Miller-Rabin &amp; #44 Karger</div>
+            </div>
+            <div class="kpi-divider"></div>
+            <div>
+              <div class="kpi-title">Monte Carlo amplificado</div>
+              <p class="kpi-desc">Tiempo polinomial garantizado; aceptan un error probabilístico minúsculo que decae exponencialmente al repetir.</p>
+            </div>
+            <div class="kpi-pill pill-blue">Error Karger &le; (1 &minus; 2/n²)ᵗ</div>
+          </div>
+        </div>
+
+        <div class="callout-dark">
+          <span class="callout-dark-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span>
+          <div class="callout-dark-body">
+            <div class="callout-dark-label">Hilo Conductor</div>
+            <div class="callout-dark-text">Primero podar el espacio exacto (B&amp;B), luego blindar el tiempo con azar exacto (Las Vegas), y finalmente escalar con error controlable (Miller-Rabin y Karger).</div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+          <span class="slide-footer-num">2</span>
+        </div>
+
+        <aside class="notes">
+          Aquí conectamos los cuatro temas con la progresión de las Unidades III y IV. Destaca la diferencia fundamental entre Las Vegas (respuesta exacta, tiempo aleatorio) y Monte Carlo (tiempo fijo, respuesta con error acotado).
+        </aside>
+      </section>
+
+      <!-- ================================================================
+           H2: TEMA 1 — #38 RAMIFICACIÓN Y PODA (BRANCH AND BOUND)
+           ================================================================ -->
+      <section class="theme-bb">
+
+        <!-- 2.0 Teoría y Sílabo (Slide 3) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">02</span><span class="eyebrow-cat">TEMA 1 · BRANCH &amp; BOUND (#38)</span></span>
+              <h2>Ramificación y poda para optimización combinatoria exacta</h2>
+            </div>
+            <span class="topic-pill">Optimización Exacta</span>
+          </div>
+
+          <div class="grid-2 grow-fill">
+            <div class="card">
+              <div class="card-head">
+                <span class="icon-box icon-teal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </span>
+                <div class="card-title">Teoría fundamental</div>
+              </div>
+              <p>Técnica de <strong>optimización combinatoria exacta</strong> que divide sistemáticamente el espacio de búsqueda en subproblemas y utiliza <strong>cotas (<em>bounds</em>)</strong> para descartar subárboles incapaces de mejorar la mejor solución conocida.</p>
+              <div class="formula-box">
+                Criterio de poda (maximización): $\text{UB}(v) \le Z^*$
+              </div>
+              <p>Donde $\text{UB}(v)$ es una cota superior optimista del nodo $v$ y $Z^*$ es el mejor valor factible hallado hasta el momento.</p>
+              <div class="card-callout-soft">Garantiza el óptimo global sin enumerar todo el árbol exponencial.</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <span class="icon-box icon-teal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </span>
+                <div class="card-title">Los 3 pilares del algoritmo</div>
+              </div>
+              <ul class="editorial-list">
+                <li>
+                  <span class="item-title">1. Ramificación (Branch)</span>
+                  <span class="item-desc">Particiona el problema actual en subproblemas disjuntos (ej. incluir o excluir un objeto, fijar una arista).</span>
+                </li>
+                <li>
+                  <span class="item-title">2. Acotamiento (Bound)</span>
+                  <span class="item-desc">Calcula en cada nodo una cota optimista rápida (relajación fraccionaria o lineal) sin resolver todo el subárbol.</span>
+                </li>
+                <li>
+                  <span class="item-title">3. Poda (Prune)</span>
+                  <span class="item-desc">Elimina la rama si es <strong>infactible</strong> o si está <strong>dominada</strong> ($\text{UB}(v) \le Z^*$), evitando millones de estados.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-dark">
+            <span class="callout-dark-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <div class="callout-dark-body">
+              <div class="callout-dark-label">Justificación en el Sílabo</div>
+              <div class="callout-dark-text"><strong>Unidad III (Semana 9: poda BB)</strong> y <strong>Unidad IV (Semana 14: ramificación y poda)</strong> — transición desde backtracking hacia optimización exacta guiada por cotas.</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">3</span>
+          </div>
+
+          <aside class="notes">
+            Explica que Branch and Bound mejora al backtracking tradicional porque, además de podar por restricciones (infactibilidad), poda por optimalidad usando una cota superior.
+          </aside>
+        </section>
+
+        <!-- 2.1 Funcionamiento (Slide 4) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">02</span><span class="eyebrow-cat">TEMA 1 · #38 · FUNCIONAMIENTO</span></span>
+              <h2>Cómo mantiene cotas y poda ramas dominadas</h2>
+            </div>
+            <span class="topic-pill">Estrategia Best-First</span>
+          </div>
+
+          <div class="flow-row">
+            <div class="stage-card">
+              <div class="stage-top">
+                <span class="stage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
+                <span class="stage-num">1</span>
+              </div>
+              <div class="stage-title">Ordenar</div>
+              <div class="stage-desc">Clasifica ítems por densidad $v_i / w_i$ descendente.</div>
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="stage-card">
+              <div class="stage-top">
+                <span class="stage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></span>
+                <span class="stage-num">2</span>
+              </div>
+              <div class="stage-title">Acotar (UB)</div>
+              <div class="stage-desc">Estima techo optimista fraccionario en la cola.</div>
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="stage-card">
+              <div class="stage-top">
+                <span class="stage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M12 7.5V12l-6 4.5M12 12l6 4.5"/></svg></span>
+                <span class="stage-num">3</span>
+              </div>
+              <div class="stage-title">Ramificar</div>
+              <div class="stage-desc">Expande el nodo más prometedor y actualiza $Z^*$.</div>
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="stage-card">
+              <div class="stage-top">
+                <span class="stage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span>
+                <span class="stage-num">4</span>
+              </div>
+              <div class="stage-title">Podar</div>
+              <div class="stage-desc">Descarta si es infactible o $\text{UB} \le Z^*$.</div>
+            </div>
+          </div>
+
+          <div class="split-55-45 grow-fill">
+            <div class="flex-col">
+              <pre><code class="language-python" data-line-numbers="1-3|4-7|8-12">def branch_and_bound(raiz):
+    Z_opt = -inf; mejor_sol = None
+    cola = PriorityQueue([(ub(raiz), raiz)])
+
+    while not cola.empty():
+        cota, nodo = cola.pop_max()
+        if cota <= Z_opt:          # Poda por cota
+            continue
+
+        for hijo in ramificar(nodo):
+            if es_factible(hijo):
+                Z_opt = max(Z_opt, valor(hijo))
+                if ub(hijo) > Z_opt:
+                    cola.push((ub(hijo), hijo))
+    return Z_opt, mejor_sol</code></pre>
+            </div>
+
+            <div class="card flex-col" style="justify-content: space-between;">
+              <div>
+                <div class="card-head">
+                  <span class="icon-box icon-teal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  </span>
+                  <div class="card-title">Mecánica Best-First</div>
+                </div>
+                <ul>
+                  <li><strong>Cota superior (UB):</strong> Valor acumulado más capacidad restante completada fraccionariamente.</li>
+                  <li><strong>Actualización de $Z^*$:</strong> Cada solución factible eleva el piso exigido a todo el árbol.</li>
+                  <li><strong>Poda tardía y temprana:</strong> Si un nodo en cola queda con $\text{UB} \le Z^*$, se descarta sin expandirse.</li>
+                </ul>
+              </div>
+              <div class="formula-box" style="margin:0;">
+                $\text{UB}(v) = V_v + (W - W_v) \cdot \frac{v_{k+1}}{w_{k+1}}$
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">4</span>
+          </div>
+
+          <aside class="notes">
+            Recorre las líneas resaltadas del pseudocódigo: inicialización de Z_opt y cola de prioridad; verificación de cota antes de expandir; ramificación y poda de infactibles o dominados.
+          </aside>
+        </section>
+
+        <!-- 2.2 Simulador Interactivo B&B (Slide 5) -->
+        <section class="demo-slide">
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">02</span><span class="eyebrow-cat">TEMA 1 · #38 · SIMULADOR INTERACTIVO</span></span>
+              <h2>Árbol de búsqueda en vivo — Mochila 0/1 ($W = 10$)</h2>
+            </div>
+            <span class="topic-pill">4 ítems: (40,4), (42,7), (25,5), (12,3)</span>
+          </div>
+
+          <div class="split-60-40 grow-fill">
+            <div class="svg-stage">
+              <svg id="bb-svg" viewBox="0 0 820 430" aria-label="Árbol de Ramificación y Poda"></svg>
+            </div>
+
+            <div class="flex-col">
+              <div class="demo-toolbar">
+                <button id="bb-step" class="btn-demo btn-primary">Paso siguiente</button>
+                <button id="bb-auto" class="btn-demo">Auto-ejecutar</button>
+                <button id="bb-reset" class="btn-demo">Reiniciar</button>
+              </div>
+
+              <div class="kpi-row">
+                <div class="kpi-box">
+                  <div class="kpi-val" id="bb-zstar">0</div>
+                  <div class="kpi-lbl">Mejor $Z^*$</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="bb-visited">0 / 31</div>
+                  <div class="kpi-lbl">Nodos vs. Fuerza Bruta</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="bb-pruned">0%</div>
+                  <div class="kpi-lbl">Árbol Podado</div>
+                </div>
+              </div>
+
+              <div class="step-log" id="bb-log">
+                Presiona <strong>Paso siguiente</strong> para iniciar la exploración Best-First desde la raíz ($UB = 76$).
+              </div>
+
+              <div class="card" style="padding: 11px 14px; margin-top:auto;">
+                <div class="card-title" style="margin-bottom:7px; font-size:10.5pt;">Leyenda de estados</div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <span class="badge badge-ok">Activo / Óptimo ($Z^* = 65$)</span>
+                  <span class="badge badge-info">En cola</span>
+                  <span class="badge badge-err">Infactible ($w &gt; 10$)</span>
+                  <span class="badge badge-warn">Podado ($\text{UB} \le Z^*$)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">5</span>
+          </div>
+
+          <aside class="notes">
+            Usa "Paso siguiente" frente a la clase. Resalta en el paso 5 cómo podar el nodo "-Obj1" (UB=57 <= 65) elimina de golpe un subárbol completo de 15 nodos sin perder la garantía del óptimo global (65).
+          </aside>
+        </section>
+
+        <!-- 2.3 Usos y Aplicación Real (Slide 6) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">02</span><span class="eyebrow-cat">TEMA 1 · #38 · IMPACTO PRÁCTICO</span></span>
+              <h2>Usos y aplicaciones en el mundo real</h2>
+            </div>
+            <span class="topic-pill">Optimización Discreta NP-Difícil</span>
+          </div>
+
+          <div class="grid-2 grow-fill">
+            <div class="card">
+              <div class="card-head">
+                <span class="icon-box icon-teal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </span>
+                <div class="card-title">Usos principales</div>
+              </div>
+              <ul class="editorial-list">
+                <li>
+                  <span class="item-title">Problema del Viajante (TSP)</span>
+                  <span class="item-desc">Encontrar el circuito mínimo visitando todas las ciudades con cotas de costo reducido.</span>
+                </li>
+                <li>
+                  <span class="item-title">Mochila Entera (0/1 Knapsack)</span>
+                  <span class="item-desc">Selección óptima de proyectos o carga bajo presupuesto o peso limitado.</span>
+                </li>
+                <li>
+                  <span class="item-title">Programación Lineal Entera (MILP)</span>
+                  <span class="item-desc">Motores como Gurobi y CPLEX usan Branch &amp; Bound como núcleo de resolución exacta.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <span class="icon-box icon-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                </span>
+                <div class="card-title">Aplicación en la industria</div>
+              </div>
+              <ul class="editorial-list">
+                <li>
+                  <span class="item-title">Ruteo de vehículos de reparto (VRP)</span>
+                  <span class="item-desc">Empresas de paquetería optimizan rutas minimizando combustible y respetando ventanas horarias.</span>
+                </li>
+                <li>
+                  <span class="item-title">Programación de talleres industriales</span>
+                  <span class="item-desc">Secuencia de producción (<em>Job-Shop Scheduling</em>) para reducir tiempos muertos en planta.</span>
+                </li>
+                <li>
+                  <span class="item-title">Asignación óptima de flota aérea</span>
+                  <span class="item-desc">Aerolíneas asignando aeronaves y tripulación a miles de vuelos diarios.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-dark">
+            <span class="callout-dark-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <div class="callout-dark-body">
+              <div class="callout-dark-label">Conclusión #38</div>
+              <div class="callout-dark-text">Cuando el error no es aceptable y el problema es NP-difícil, Ramificación y Poda certifica el óptimo exacto evitando el colapso exponencial promedio.</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">6</span>
+          </div>
+
+          <aside class="notes">
+            Menciona que los solvers comerciales de optimización combinatoria (CPLEX, Gurobi, OR-Tools) implementan variantes de Branch and Bound junto con planos de corte (Branch and Cut).
+          </aside>
+        </section>
+
+      </section>
+
+      <!-- ================================================================
+           H3: TEMA 2 — #42 ALGORITMO DE LAS VEGAS
+           ================================================================ -->
+      <section class="theme-lv">
+
+        <!-- 3.0 Teoría y Sílabo (Slide 7) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">03</span><span class="eyebrow-cat">TEMA 2 · LAS VEGAS (#42)</span></span>
+              <h2>Algoritmo de Las Vegas: exactitud garantizada y tiempo aleatorio</h2>
+            </div>
+            <span class="topic-pill">Probabilístico Exacto</span>
+          </div>
+
+          <div class="grid-2 grow-fill">
+            <div class="card">
+              <div class="card-head">
+                <span class="icon-box icon-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/></svg>
+                </span>
+                <div class="card-title">Teoría fundamental</div>
+              </div>
+              <p>Un algoritmo de <strong>Las Vegas</strong> siempre entrega un <strong>resultado 100 % exacto</strong> (o reporta un fallo seguro para reintentar), pero su tiempo de ejecución $T$ es una variable aleatoria con esperanza matemática acotada $E[T]$.</p>
+              <div class="formula-box">
+                $\Pr[\text{Respuesta correcta}] = 1 \quad \land \quad E[T(x)] \le f(|x|) \;\; \forall x$
+              </div>
+              <p>A diferencia de Monte Carlo, <strong>nunca entrega una respuesta incorrecta</strong>.</p>
+              <div class="card-callout-soft">Principio clave: «apuesta tiempo, nunca exactitud».</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <span class="icon-box icon-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                <div class="card-title">Tiempo esperado vs. tiempo promedio</div>
+              </div>
+              <ul class="editorial-list">
+                <li>
+                  <span class="item-title">Tiempo promedio (determinista)</span>
+                  <span class="item-desc">Promedia sobre la distribución de <em>entradas posibles</em>. Si un adversario envía el peor caso (ej. arreglo ordenado), el algoritmo siempre colapsa.</span>
+                </li>
+                <li>
+                  <span class="item-title">Tiempo esperado (Las Vegas)</span>
+                  <span class="item-desc">Promedia sobre la <em>aleatoriedad interna</em> del algoritmo para <strong>cualquier entrada fija $x$</strong>, anulando entradas adversarias.</span>
+                </li>
+                <li>
+                  <span class="item-title">Garantía independiente de los datos</span>
+                  <span class="item-desc">Ninguna entrada fija puede forzar sistemáticamente la degradación a $O(n^2)$.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-dark">
+            <span class="callout-dark-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div class="callout-dark-body">
+              <div class="callout-dark-label">Justificación en el Sílabo</div>
+              <div class="callout-dark-text"><strong>Unidad IV (Semanas 15–16: tiempo esperado vs. promedio y Las Vegas)</strong> — demuestra cómo la aleatorización blinda al algoritmo frente al peor caso.</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">7</span>
+          </div>
+
+          <aside class="notes">
+            Enfatiza la distinción del sílabo: tiempo promedio depende de los datos externos, mientras que el tiempo esperado de Las Vegas depende de los lanzamientos de moneda internos del propio algoritmo.
+          </aside>
+        </section>
+
+        <!-- 3.1 Funcionamiento (Slide 8) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">03</span><span class="eyebrow-cat">TEMA 2 · #42 · FUNCIONAMIENTO</span></span>
+              <h2>Decisiones aleatorias y reajuste seguro hasta el éxito</h2>
+            </div>
+            <span class="topic-pill">Quicksort Aleatorizado</span>
+          </div>
+
+          <div class="split-55-45 grow-fill">
+            <div class="flex-col">
+              <pre><code class="language-python" data-line-numbers="1-5|7-11">def quicksort_las_vegas(arr, lo, hi):
+    if lo &lt; hi:
+        # Elección aleatoria uniforme del pivote
+        p = random.randint(lo, hi)
+        arr[p], arr[hi] = arr[hi], arr[p]
+        q = particionar(arr, lo, hi)
+        quicksort_las_vegas(arr, lo, q - 1)
+        quicksort_las_vegas(arr, q + 1, hi)
+
+# Esquema general de Las Vegas con verificación:
+def las_vegas_reintento(entrada):
+    while True:
+        sol = intentar_aleatorio(entrada)
+        if es_valida(sol):
+            return sol</code></pre>
+            </div>
+
+            <div class="card flex-col" style="justify-content: space-between;">
+              <div>
+                <div class="card-head">
+                  <span class="icon-box icon-amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                  </span>
+                  <div class="card-title">Dos patrones de funcionamiento</div>
+                </div>
+                <ul class="editorial-list">
+                  <li>
+                    <span class="item-title">1. Aleatorización estructural (Quicksort)</span>
+                    <span class="item-desc">Al elegir un pivote aleatorio, cada partición es balanceada en esperanza ($O(n \log n)$ esperado) incluso si la entrada viene ordenada.</span>
+                  </li>
+                  <li>
+                    <span class="item-title">2. Búsqueda con reintento seguro (N-Reinas)</span>
+                    <span class="item-desc">Coloca piezas al azar evitando conflictos; si queda bloqueado, reporta fallo y reinicia hasta verificar solución válida.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="formula-box" style="margin:0;">
+                $E[\text{Comparaciones}] \le 2n \ln n \approx 1.39\,n\log_2 n$
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-dark">
+            <span class="callout-dark-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </span>
+            <div class="callout-dark-body">
+              <div class="callout-dark-text">Solo dos líneas de código (pivote aleatorio + intercambio) eliminan el colapso frente a arreglos ordenados sin sacrificar exactitud.</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">8</span>
+          </div>
+
+          <aside class="notes">
+            Muestra que el código de Quicksort Las Vegas solo añade dos líneas respecto al determinista (elegir un índice aleatorio y hacer swap), pero cambia completamente su garantía de rendimiento frente a entradas maliciosas.
+          </aside>
+        </section>
+
+        <!-- 3.2 Demo Interactivo Las Vegas (Slide 9) -->
+        <section class="demo-slide">
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">03</span><span class="eyebrow-cat">TEMA 2 · #42 · SIMULADOR INTERACTIVO</span></span>
+              <h2>Carrera en vivo: Determinista vs. Las Vegas ($n = 24$)</h2>
+            </div>
+            <span class="topic-pill">Mismo resultado · Distinto tiempo</span>
+          </div>
+
+          <div class="demo-toolbar">
+            <label style="font-size:9.5pt; color:#475569; font-weight:600;">Entrada:</label>
+            <select id="lv-input-type" class="demo-select">
+              <option value="sorted">Ya ordenado (Peor caso adversario)</option>
+              <option value="reverse">Orden inverso</option>
+              <option value="random">Aleatorio</option>
+            </select>
+            <button id="lv-start" class="btn-demo btn-primary">Iniciar Carrera</button>
+            <button id="lv-reroll" class="btn-demo">Nueva semilla Las Vegas</button>
+            <button id="lv-reset" class="btn-demo">Reiniciar</button>
+            <span id="lv-status" class="badge badge-info">Listo para competir</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head-between">
+                <span class="card-title" style="font-size:11pt;">Quicksort Determinista (Pivote = último)</span>
+                <span class="badge badge-err" id="lv-det-ops">0 comp.</span>
+              </div>
+              <div id="lv-det-bars" class="race-bars"></div>
+              <p style="margin-top:8px; font-size:9pt; color:#475569;">En entrada ordenada cae en $O(n^2) = \frac{n(n-1)}{2} = 276$ comparaciones.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-head-between">
+                <span class="card-title" style="font-size:11pt;">Quicksort Las Vegas (Pivote aleatorio)</span>
+                <span class="badge badge-warn" id="lv-rnd-ops">0 comp.</span>
+              </div>
+              <div id="lv-rnd-bars" class="race-bars"></div>
+              <p style="margin-top:8px; font-size:9pt; color:#475569;">Mantiene $O(n \log n)$ esperado y entrega el arreglo 100 % ordenado.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:10px; padding:10px 15px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:16px;">
+              <div style="font-size:9.2pt; color:#475569; max-width:440px; line-height:1.42;">
+                <strong style="color:#0F172A;">Variabilidad de $T$ en Las Vegas (últimas corridas):</strong> Cada ejecución tarda un número distinto de comparaciones alrededor de $E[T]$, pero <em>todas</em> producen el mismo resultado exacto.
+              </div>
+              <div id="lv-history" class="lv-history" style="flex:1;"></div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">9</span>
+          </div>
+
+          <aside class="notes">
+            Ejecuta la carrera con la entrada "Ya ordenado". Observa cómo el Quicksort Las Vegas termina mucho antes mientras el Determinista recorre todas las 276 comparaciones. Luego presiona "Nueva semilla Las Vegas" varias veces para mostrar cómo cambia la barra del historial sin perder nunca la exactitud.
+          </aside>
+        </section>
+
+        <!-- 3.3 Usos y Aplicación Real (Slide 10) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">03</span><span class="eyebrow-cat">TEMA 2 · #42 · IMPACTO PRÁCTICO</span></span>
+              <h2>Dónde garantiza exactitud sin vulnerabilidad al peor caso</h2>
+            </div>
+            <span class="topic-pill">Aplicaciones Reales</span>
+          </div>
+
+          <div class="grid-3 grow-fill">
+            <div class="card">
+              <div class="card-head-between">
+                <span class="icon-box icon-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </span>
+                <span class="badge badge-warn">Bases de datos</span>
+              </div>
+              <div class="card-title">Quicksort aleatorizado</div>
+              <div class="card-sub">Ordenamiento robusto</div>
+              <p>Base de motores de bases de datos y bibliotecas estándar para ordenar grandes volúmenes evitando degradación ante entradas maliciosas (DoS algorítmico).</p>
+              <div class="card-callout-soft">$O(n \log n)$ esperado garantizado</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head-between">
+                <span class="icon-box icon-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                </span>
+                <span class="badge badge-warn">Telemetría</span>
+              </div>
+              <div class="card-title">Selección Quickselect</div>
+              <div class="card-sub">Estadísticos de orden</div>
+              <p>Cálculo exacto de la mediana o percentiles críticos (p95, p99) en tiempo lineal esperado $O(n)$ dentro de sistemas de monitoreo en tiempo real.</p>
+              <div class="card-callout-soft">$E[T] = O(n)$ para el $k$-ésimo elemento</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head-between">
+                <span class="icon-box icon-teal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </span>
+                <span class="badge badge-ok">Motores GIS / CAD</span>
+              </div>
+              <div class="card-title">Geometría computacional</div>
+              <div class="card-sub">Construcción incremental</div>
+              <p>Triangulación de Delaunay y envolvente convexa aleatorizada en sistemas cartográficos GIS, diseño CAD y renderizado de mallas 3D sin error geométrico.</p>
+              <div class="card-callout-soft">Malla exacta en tiempo esperado óptimo</div>
+            </div>
+          </div>
+
+          <div class="callout-warm">
+            <span class="callout-dark-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+            </span>
+            <div class="callout-dark-body">
+              <div class="callout-dark-text"><strong>Resumen #42:</strong> Las Vegas transforma un algoritmo con peor caso cuadrático o exponencial en uno rápido en tiempo esperado, conservando 100 % de exactitud.</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">10</span>
+          </div>
+
+          <aside class="notes">
+            Destaca Quickselect para percentiles en producción y los algoritmos geométricos en CAD y mapas digitales.
+          </aside>
+        </section>
+
+      </section>
+
+      <!-- ================================================================
+           H4: TEMA 3 — #45 TEST DE PRIMALIDAD DE MILLER-RABIN
+           ================================================================ -->
+      <section class="theme-mr">
+
+        <!-- 4.0 Teoría y Sílabo (Slide 11) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">04</span><span class="eyebrow-cat">TEMA 3 · MILLER-RABIN (#45)</span></span>
+              <h2>Test de primalidad de Miller-Rabin con error unilateral</h2>
+            </div>
+            <span class="topic-pill">Monte Carlo Modular</span>
+          </div>
+
+          <div class="grid-2 grow-fill">
+            <div class="card">
+              <div class="card-head">
+                <span class="icon-box icon-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <div class="card-title">Teoría fundamental</div>
+              </div>
+              <p>Algoritmo <strong>probabilístico modular</strong> que decide si un entero impar $n &gt; 2$ es compuesto o probablemente primo eligiendo $k$ bases aleatorias independientes (testigos).</p>
+              <div class="formula-box">
+                $\Pr[\text{Falso positivo tras } k \text{ rondas}] \le \left(\frac{1}{4}\right)^k = 4^{-k}$
+              </div>
+              <p>Con apenas $k = 40$ rondas, la probabilidad de error es menor a $10^{-24}$ (inferior a un fallo de hardware por radiación cósmica).</p>
+              <div class="card-callout-soft">Verifica enteros de 2048 bits en milisegundos.</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <span class="icon-box icon-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <div class="card-title">Asimetría del veredicto</div>
+              </div>
+              <ul class="editorial-list">
+                <li>
+                  <span class="item-title">Si detecta un testigo &rarr; COMPUESTO (100 % seguro)</span>
+                  <span class="item-desc">Es una prueba matemática irrefutable de que $n$ no es primo.</span>
+                </li>
+                <li>
+                  <span class="item-title">Si pasa todas las rondas &rarr; PROBABLEMENTE PRIMO</span>
+                  <span class="item-desc">Cada base aleatoria independiente multiplica la certeza por al menos 4.</span>
+                </li>
+                <li>
+                  <span class="item-title">Superior al test de Fermat</span>
+                  <span class="item-desc">No es engañado por los <em>números de Carmichael</em> (como $561 = 3 \times 11 \times 17$).</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-dark">
+            <span class="callout-dark-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+            <div class="callout-dark-body">
+              <div class="callout-dark-label">Justificación en el Sílabo</div>
+              <div class="callout-dark-text"><strong>Unidad IV (Semanas 15–16: algoritmos probabilísticos y eficiencia)</strong> — probar primalidad de enteros RSA es inviable por división ($O(\sqrt{n})$), pero instantáneo en $O(k \log^3 n)$.</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">11</span>
+          </div>
+
+          <aside class="notes">
+            Recalca por qué importa la eficiencia: dividir hasta raíz de n en un número RSA de 2048 bits tomaría más que la edad del universo, mientras Miller-Rabin toma milisegundos.
+          </aside>
+        </section>
+
+        <!-- 4.1 Funcionamiento (Slide 12) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">04</span><span class="eyebrow-cat">TEMA 3 · #45 · FUNCIONAMIENTO</span></span>
+              <h2>Descomposición $n - 1 = 2^r \cdot d$ y congruencias modulares</h2>
+            </div>
+            <span class="topic-pill">Raíces No Triviales de 1</span>
+          </div>
+
+          <div class="split-55-45 grow-fill">
+            <div class="flex-col">
+              <pre><code class="language-python" data-line-numbers="1-3|5-7|8-13">def miller_rabin(n, k):
+    # 1. Escribir n - 1 = 2^r * d con d impar
+    r, d = descomponer(n - 1)
+
+    for _ in range(k):
+        a = random.randint(2, n - 2)
+        x = pow(a, d, n)         # Exponenciación modular
+        if x == 1 or x == n - 1:
+            continue
+        for _ in range(r - 1):
+            x = (x * x) % n      # Cuadrados sucesivos
+            if x == n - 1: break
+        else:
+            return "COMPUESTO"   # Testigo encontrado
+    return "PROBABLEMENTE PRIMO"</code></pre>
+            </div>
+
+            <div class="card flex-col" style="justify-content: space-between;">
+              <div>
+                <div class="card-head">
+                  <span class="icon-box icon-blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+                  </span>
+                  <div class="card-title">¿Por qué funciona?</div>
+                </div>
+                <ul class="editorial-list">
+                  <li>
+                    <span class="item-title">Pequeño Teorema de Fermat</span>
+                    <span class="item-desc">Si $n$ es primo y $a \in [2, n-2]$, entonces $a^{n-1} \equiv 1 \pmod n$.</span>
+                  </li>
+                  <li>
+                    <span class="item-title">Cuerpo primo $\mathbb{Z}_n$</span>
+                    <span class="item-desc">Las únicas raíces cuadradas de $1$ módulo un primo son $\pm 1$ ($1$ y $n-1$).</span>
+                  </li>
+                  <li>
+                    <span class="item-title">Raíz no trivial de 1</span>
+                    <span class="item-desc">Si al elevar al cuadrado llegamos a $1$ sin pasar por $n-1$, $n$ se factoriza y es compuesto.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="formula-box" style="margin:0;">
+                Complejidad: $O(k \cdot \log^3 n)$
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-dark">
+            <span class="callout-dark-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div class="callout-dark-body">
+              <div class="callout-dark-text">Si $x^2 \equiv 1 \pmod n$ con $x \not\equiv \pm 1$, entonces $(x-1)(x+1)$ es múltiplo de $n$, delatando de inmediato a cualquier compuesto.</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">12</span>
+          </div>
+
+          <aside class="notes">
+            Explica la intuición algebraica: si x^2 = 1 (mod n) pero x != +-1, entonces (x-1)(x+1) es múltiplo de n sin que ninguno sea múltiplo de n, lo que demuestra que n se factoriza y es compuesto.
+          </aside>
+        </section>
+
+        <!-- 4.2 Demo Interactivo Miller-Rabin (Slide 13) -->
+        <section class="demo-slide">
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">04</span><span class="eyebrow-cat">TEMA 3 · #45 · LABORATORIO INTERACTIVO (BigInt)</span></span>
+              <h2>Prueba testigos aleatorios en tiempo real</h2>
+            </div>
+            <span class="topic-pill">Cálculo Modular Exacto</span>
+          </div>
+
+          <div class="demo-toolbar" style="margin-bottom:6px;">
+            <label style="font-size:9.5pt; color:#475569; font-weight:700;">$n =$ </label>
+            <input id="mr-n" class="demo-input" type="text" value="561" style="width:140px;" />
+            <button class="btn-preset mr-preset active" data-n="561">561 (Carmichael)</button>
+            <button class="btn-preset mr-preset" data-n="221">221 (13×17)</button>
+            <button class="btn-preset mr-preset" data-n="7919">7919 (Primo)</button>
+            <button class="btn-preset mr-preset" data-n="1000000007">10⁹+7 (Primo)</button>
+            <button class="btn-preset mr-preset" data-n="2147483647">2³¹−1 (Mersenne)</button>
+          </div>
+
+          <div class="demo-toolbar">
+            <label style="font-size:9.2pt; color:#475569;">Rondas $k$: <strong id="mr-k-val">5</strong> (Error $\le$ <span id="mr-err-bound">0.098%</span>)</label>
+            <input id="mr-k" type="range" min="1" max="20" value="5" style="width:130px; accent-color:#1D4ED8;" />
+            <button id="mr-run" class="btn-demo btn-primary">Ejecutar $k$ rondas</button>
+            <button id="mr-step" class="btn-demo">+1 ronda aleatoria</button>
+            <button id="mr-carmichael" class="btn-demo">Caso 561 (vs. Fermat)</button>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div class="kpi-box">
+              <div class="kpi-val" id="mr-decomp" style="font-size:11pt;">560 = 2⁴ × 35</div>
+              <div class="kpi-lbl">Descomposición $n - 1 = 2^r \cdot d$</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="mr-rounds-done">0</div>
+              <div class="kpi-lbl">Rondas evaluadas</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="mr-verdict" style="font-size:10.5pt;">Listo</div>
+              <div class="kpi-lbl">Veredicto del test</div>
+            </div>
+          </div>
+
+          <div class="mr-table-wrap grow-fill">
+            <table class="mr-table">
+              <thead>
+                <tr>
+                  <th>Ronda</th>
+                  <th>Base $a$</th>
+                  <th>$a^d \bmod n$</th>
+                  <th>Secuencia de cuadrados ($x \leftarrow x^2 \bmod n$)</th>
+                  <th>Resultado</th>
+                </tr>
+              </thead>
+              <tbody id="mr-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">13</span>
+          </div>
+
+          <aside class="notes">
+            Haz clic en "Caso 561 (vs. Fermat)" para demostrar cómo 561 engaña al test de Fermat con base a=2 (porque 2^560 mod 561 = 1), pero Miller-Rabin lo atrapa porque en la secuencia aparece 67^2 = 1 (mod 561) sin pasar por 560. Luego prueba con el primo de Mersenne 2147483647.
+          </aside>
+        </section>
+
+        <!-- 4.3 Usos y Aplicación Real (Slide 14) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">04</span><span class="eyebrow-cat">TEMA 3 · #45 · IMPACTO PRÁCTICO</span></span>
+              <h2>El pilar invisible de la criptografía moderna en internet</h2>
+            </div>
+            <span class="topic-pill">Infraestructura Criptográfica</span>
+          </div>
+
+          <div class="grid-3 grow-fill">
+            <div class="card">
+              <div class="card-head-between">
+                <span class="icon-box icon-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                </span>
+                <span class="badge badge-info">Asimetría RSA</span>
+              </div>
+              <div class="card-title">Generación de claves RSA</div>
+              <div class="card-sub">Primos de 2048–4096 bits</div>
+              <p>Crea pares de números primos gigantes $p, q$ para calcular el módulo público $N = p \cdot q$ en cuestión de milisegundos.</p>
+              <div class="card-callout-soft">Error $&lt; 4^{-40} \approx 10^{-24}$</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head-between">
+                <span class="icon-box icon-teal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <span class="badge badge-ok">HTTPS / SSH</span>
+              </div>
+              <div class="card-title">Certificados TLS/SSL</div>
+              <div class="card-sub">Conexiones seguras</div>
+              <p>Cada transacción bancaria, API cifrada, certificado HTTPS o firma digital PGP y SSH descansa sobre primos validados con este test.</p>
+              <div class="card-callout-soft">Estándar OpenSSL, GMP y Java</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head-between">
+                <span class="icon-box icon-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                </span>
+                <span class="badge badge-info">Pipeline híbrido</span>
+              </div>
+              <div class="card-title">Cribado combinado</div>
+              <div class="card-sub">Filtro + testigos</div>
+              <p>Las bibliotecas filtran primero divisores pequeños mediante criba y luego ejecutan Miller-Rabin con $k \ge 40$ rondas independientes.</p>
+              <div class="card-callout-soft">BigInteger.isProbablePrime</div>
+            </div>
+          </div>
+
+          <div class="callout-dark">
+            <span class="callout-dark-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div class="callout-dark-body">
+              <div class="callout-dark-label">Conclusión #45</div>
+              <div class="callout-dark-text">Sin Miller-Rabin, generar claves criptográficas seguras en internet sería computacionalmente prohibitivo.</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">14</span>
+          </div>
+
+          <aside class="notes">
+            Menciona el ejemplo cotidiano: cada vez que vemos el candado HTTPS en el navegador, los certificados TLS detrás se generaron usando tests como Miller-Rabin.
+          </aside>
+        </section>
+
+      </section>
+
+      <!-- ================================================================
+           H5: TEMA 4 — #44 ALGORITMO DE KARGER (KARGER'S MIN-CUT)
+           ================================================================ -->
+      <section class="theme-kg">
+
+        <!-- 5.0 Teoría y Sílabo (Slide 15) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">05</span><span class="eyebrow-cat">TEMA 4 · KARGER MIN-CUT (#44)</span></span>
+              <h2>Algoritmo de Karger para corte mínimo global en grafos</h2>
+            </div>
+            <span class="topic-pill">Monte Carlo en Grafos</span>
+          </div>
+
+          <div class="grid-2 grow-fill">
+            <div class="card">
+              <div class="card-head">
+                <span class="icon-box icon-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </span>
+                <div class="card-title">Teoría fundamental</div>
+              </div>
+              <p>Algoritmo de <strong>Monte Carlo</strong> que contrae aristas aleatorias en un grafo no dirigido $G = (V, E)$ para estimar un <strong>corte mínimo global</strong> (menor conjunto de aristas que desconecta el grafo).</p>
+              <div class="formula-box">
+                $\Pr[\text{1 corrida acierta}] \ge \frac{2}{n(n - 1)} = \binom{n}{2}^{-1}$
+              </div>
+              <p>Al repetir $T = \binom{n}{2} \ln n = O(n^2 \log n)$ veces independientes, la probabilidad de fallo cae por debajo de $\frac{1}{n}$.</p>
+              <div class="card-callout-soft">Simplicidad extrema amplificada por repetición.</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <span class="icon-box icon-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                </span>
+                <div class="card-title">¿Por qué logra acertar?</div>
+              </div>
+              <ul class="editorial-list">
+                <li>
+                  <span class="item-title">Cota inferior de aristas</span>
+                  <span class="item-desc">Si el corte mínimo tiene tamaño $k$, todo vértice tiene grado $\ge k$, por lo que $|E| \ge \frac{nk}{2}$.</span>
+                </li>
+                <li>
+                  <span class="item-title">Supervivencia en el paso inicial</span>
+                  <span class="item-desc">La probabilidad de contraer por error una arista del corte mínimo en el paso 1 es a lo sumo $\frac{k}{nk/2} = \frac{2}{n}$.</span>
+                </li>
+                <li>
+                  <span class="item-title">Producto telescópico</span>
+                  <span class="item-desc">Multiplicando la supervivencia en los $n-2$ pasos resulta $\frac{n-2}{n} \cdot \frac{n-3}{n-1} \cdots \frac{1}{3} = \frac{2}{n(n-1)}$.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-dark">
+            <span class="callout-dark-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </span>
+            <div class="callout-dark-body">
+              <div class="callout-dark-label">Justificación en el Sílabo</div>
+              <div class="callout-dark-text"><strong>Unidad IV (Semanas 15–16: grafos y algoritmos probabilísticos)</strong> — demuestra cómo amplificar $O(n^2 \log n)$ corridas simples hasta lograr alta confiabilidad.</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">15</span>
+          </div>
+
+          <aside class="notes">
+            Destaca la elegancia del argumento telescópico: aunque en un solo intento la probabilidad sea pequeña (ej. 1/28 para n=8), repetir O(n^2 log n) veces garantiza éxito cercano al 100%.
+          </aside>
+        </section>
+
+        <!-- 5.1 Funcionamiento (Slide 16) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">05</span><span class="eyebrow-cat">TEMA 4 · #44 · FUNCIONAMIENTO</span></span>
+              <h2>Contracción aleatoria hasta dos supernodos</h2>
+            </div>
+            <span class="topic-pill">Multigrafo Sin Auto-Bucles</span>
+          </div>
+
+          <div class="flow-row">
+            <div class="stage-card">
+              <div class="stage-top">
+                <span class="stage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9 12h6"/></svg></span>
+                <span class="stage-num">1</span>
+              </div>
+              <div class="stage-title">Elegir arista</div>
+              <div class="stage-desc">Selecciona $(u, v)$ de forma uniforme entre aristas activas.</div>
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="stage-card">
+              <div class="stage-top">
+                <span class="stage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/></svg></span>
+                <span class="stage-num">2</span>
+              </div>
+              <div class="stage-title">Fusionar</div>
+              <div class="stage-desc">Une $u$ y $v$ en un supernodo $\{u, v\}$ que hereda enlaces.</div>
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="stage-card">
+              <div class="stage-top">
+                <span class="stage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg></span>
+                <span class="stage-num">3</span>
+              </div>
+              <div class="stage-title">Sin auto-bucles</div>
+              <div class="stage-desc">Borra bucles internos, pero conserva aristas paralelas.</div>
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="stage-card">
+              <div class="stage-top">
+                <span class="stage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
+                <span class="stage-num">4</span>
+              </div>
+              <div class="stage-title">Amplificar</div>
+              <div class="stage-desc">Repite $R$ corridas independientes y toma el mínimo.</div>
+            </div>
+          </div>
+
+          <div class="split-55-45 grow-fill">
+            <div>
+              <pre><code class="language-python" data-line-numbers="1-3|4-7|8-11">def karger_min_cut(grafo):
+    while num_supernodos(grafo) > 2:
+        u, v = elegir_arista_aleatoria(grafo.aristas)
+        # Fusionar u y v en un supernodo {u, v}
+        fusionar_nodos(grafo, u, v)
+        # Eliminar auto-bucles (conservar aristas paralelas)
+        grafo.aristas = [e for e in grafo.aristas if e.u != e.v]
+    return len(grafo.aristas)
+
+def karger_amplificado(grafo, R):
+    return min(karger_min_cut(copiar(grafo)) for _ in range(R))</code></pre>
+            </div>
+
+            <div class="card flex-col" style="justify-content: space-between;">
+              <div>
+                <div class="card-head">
+                  <span class="icon-box icon-amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  </span>
+                  <div class="card-title">Reglas clave de contracción</div>
+                </div>
+                <ul>
+                  <li><strong>Densidad protege puentes:</strong> Los clústeres densos concentran muchas aristas internas y absorben la mayoría de contracciones.</li>
+                  <li><strong>Conservar aristas paralelas:</strong> Imprescindible para que el conteo final refleje el tamaño real del corte entre los 2 supernodos.</li>
+                </ul>
+              </div>
+              <div class="formula-box" style="margin:0;">
+                $P(\text{fallo tras } R \text{ corridas}) \le \left(1 - \frac{2}{n(n-1)}\right)^R$
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">16</span>
+          </div>
+
+          <aside class="notes">
+            Enfatiza un detalle técnico clave: se eliminan los auto-bucles, pero SE MANTIENEN las aristas paralelas. Si se fusionaran aristas paralelas, perderíamos el peso real del corte y la distribución uniforme dejaría de favorecer las zonas densas.
+          </aside>
+        </section>
+
+        <!-- 5.2 Demo Interactivo Karger (Slide 17) -->
+        <section class="demo-slide">
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">05</span><span class="eyebrow-cat">TEMA 4 · #44 · SIMULADOR INTERACTIVO</span></span>
+              <h2>Contracción de aristas y amplificación Monte Carlo</h2>
+            </div>
+            <span class="topic-pill">Multigrafo SVG en Vivo</span>
+          </div>
+
+          <div class="split-60-40 grow-fill">
+            <div class="svg-stage" style="min-height:350px;">
+              <svg id="kg-svg" viewBox="0 0 680 350" aria-label="Simulador de contracción de Karger"></svg>
+            </div>
+
+            <div class="flex-col">
+              <div class="demo-toolbar" style="margin-bottom:0;">
+                <select id="kg-graph-select" class="demo-select" style="width:100%;">
+                  <option value="k4k4">Red 8 nodos (K₄ + K₄, Corte Mínimo = 2)</option>
+                  <option value="bridge">Red 6 nodos (Cuello de botella = 1)</option>
+                </select>
+              </div>
+
+              <div class="demo-toolbar" style="margin-bottom:0;">
+                <button id="kg-step" class="btn-demo btn-primary">Contraer 1 arista</button>
+                <button id="kg-finish" class="btn-demo">Completar corrida</button>
+                <button id="kg-reset" class="btn-demo">Reiniciar</button>
+              </div>
+
+              <button id="kg-mc50" class="btn-demo" style="width:100%; border-color:#B45309; color:#B45309; background:#FEF3C7; font-weight:700;">
+                Ejecutar 50 repeticiones Monte Carlo
+              </button>
+
+              <div class="kpi-row">
+                <div class="kpi-box">
+                  <div class="kpi-val" id="kg-nodes-left">8</div>
+                  <div class="kpi-lbl">Supernodos</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="kg-curr-cut">—</div>
+                  <div class="kpi-lbl">Corte actual</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="kg-best-cut">—</div>
+                  <div class="kpi-lbl">Mejor hallado</div>
+                </div>
+              </div>
+
+              <div class="step-log" id="kg-log" style="min-height:46px;">
+                Haz clic en <strong>Contraer 1 arista</strong> para fusionar extremos aleatorios hasta dejar 2 supernodos.
+              </div>
+
+              <div>
+                <div style="font-size:8.4pt; color:#475569; margin-bottom:4px;" id="kg-hist-title">
+                  Distribución de cortes (Monte Carlo): ejecuta 50 repeticiones para ver la tasa de acierto.
+                </div>
+                <div id="kg-hist" class="kg-hist"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">17</span>
+          </div>
+
+          <aside class="notes">
+            Primero contrae aristas paso a paso en la red de 8 nodos para que se vean las aristas paralelas curvas y los supernodos fusionados. Luego pulsa "Ejecutar 50 repeticiones Monte Carlo" y muestra el histograma: aunque algunas corridas dan corte 3 o 4, el mínimo repetido casi siempre encuentra el corte óptimo = 2.
+          </aside>
+        </section>
+
+        <!-- 5.3 Usos y Aplicación Real (Slide 18) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">05</span><span class="eyebrow-cat">TEMA 4 · #44 · IMPACTO PRÁCTICO</span></span>
+              <h2>Usos y aplicaciones en resiliencia y segmentación de redes</h2>
+            </div>
+            <span class="topic-pill">Vulnerabilidad de Redes</span>
+          </div>
+
+          <div class="grid-2 grow-fill">
+            <div class="card">
+              <div class="card-head">
+                <span class="icon-box icon-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </span>
+                <div class="card-title">Usos principales</div>
+              </div>
+              <ul class="editorial-list">
+                <li>
+                  <span class="item-title">Estimación de cortes mínimos globales</span>
+                  <span class="item-desc">Identificar el menor conjunto de enlaces que separan un grafo sin fijar fuente ni destino ($s$-$t$).</span>
+                </li>
+                <li>
+                  <span class="item-title">Detección de vulnerabilidad estructural</span>
+                  <span class="item-desc">Localizar cuellos de botella ocultos o puntos únicos de fallo en topologías complejas.</span>
+                </li>
+                <li>
+                  <span class="item-title">Base de Karger-Stein</span>
+                  <span class="item-desc">Mejora recursiva que reduce la complejidad esperada a $O(n^2 \log^3 n)$.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <span class="icon-box icon-teal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+                <div class="card-title">Aplicación en el mundo real</div>
+              </div>
+              <ul class="editorial-list">
+                <li>
+                  <span class="item-title">Redes de fibra óptica e internet</span>
+                  <span class="item-desc">Medir cuántos cables o enrutadores deben fallar simultáneamente para aislar un centro de datos.</span>
+                </li>
+                <li>
+                  <span class="item-title">Redes de energía eléctrica</span>
+                  <span class="item-desc">Detectar líneas de transmisión críticas cuya caída partiría la red en islas desconectadas.</span>
+                </li>
+                <li>
+                  <span class="item-title">Comunidades y segmentación visual</span>
+                  <span class="item-desc">Separación de clústeres en redes sociales y segmentación de imágenes por grafos.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-dark">
+            <span class="callout-dark-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </span>
+            <div class="callout-dark-body">
+              <div class="callout-dark-label">Conclusión #44</div>
+              <div class="callout-dark-text">Karger demuestra que decisiones locales extremadamente simples (contraer aristas al azar), repetidas inteligentemente, resuelven problemas globales con alta fiabilidad.</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">18</span>
+          </div>
+
+          <aside class="notes">
+            Conecta el corte mínimo con el concepto de tolerancia a fallos en telecomunicaciones y redes eléctricas: un corte mínimo de tamaño 1 significa punto único de fallo.
+          </aside>
+        </section>
+
+      </section>
+
+      <!-- ================================================================
+           H6: COMPARATIVA MAESTRA Y MINI-QUIZ INTERACTIVO
+           ================================================================ -->
+      <section class="theme-home">
+
+        <!-- 6.0 Tabla Comparativa Maestra (Slide 19) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">06</span><span class="eyebrow-cat">SÍNTESIS INTEGRADORA · COMPARATIVA</span></span>
+              <h2>Tabla comparativa de los cuatro algoritmos</h2>
+            </div>
+            <span class="topic-pill">Orden: #38 · #42 · #45 · #44</span>
+          </div>
+
+          <table class="master-table">
+            <thead>
+              <tr>
+                <th>Algoritmo</th>
+                <th>Paradigma</th>
+                <th>Exactitud</th>
+                <th>Complejidad / Repetición</th>
+                <th>Aplicación Real</th>
+                <th>Sílabo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:#0F766E">#38 Ramificación y Poda</strong></td>
+                <td>Determinista exacto (cotas + poda)</td>
+                <td><span class="badge badge-ok">100 % Óptimo</span></td>
+                <td>Exponencial peor caso; muy podado en práctica</td>
+                <td>Ruteo de vehículos, talleres industriales, flota</td>
+                <td>Unid. III (Sem. 9) &amp; IV (Sem. 14)</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#B45309">#42 Las Vegas</strong></td>
+                <td>Probabilístico exacto</td>
+                <td><span class="badge badge-ok">100 % Exacto</span></td>
+                <td>Tiempo aleatorio con esperanza acotada $O(n \log n)$</td>
+                <td>Quicksort aleatorizado, Quickselect, GIS/CAD</td>
+                <td>Unid. IV (Sem. 15–16)</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#1D4ED8">#45 Miller-Rabin</strong></td>
+                <td>Monte Carlo (error unilateral)</td>
+                <td><span class="badge badge-info">Error &le; $4^{-k}$</span></td>
+                <td>$O(k \log^3 n)$ en enteros de miles de bits</td>
+                <td>Claves RSA, certificados digitales TLS/SSL</td>
+                <td>Unid. IV (Sem. 15–16)</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#B45309">#44 Karger</strong></td>
+                <td>Monte Carlo en grafos</td>
+                <td><span class="badge badge-warn">Éxito &ge; $\frac{2}{n(n-1)}$</span></td>
+                <td>Repetir $O(n^2 \log n)$ corridas para error $\le 1/n$</td>
+                <td>Resiliencia en redes de energía y fibra óptica</td>
+                <td>Unid. IV (Sem. 15–16)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout-dark" style="margin-top:16px;">
+            <span class="callout-dark-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <div class="callout-dark-body">
+              <div class="callout-dark-label">Regla práctica de elección</div>
+              <div class="callout-dark-text"><strong>¿Óptimo combinatorio sin error?</strong> B&amp;B. · <strong>¿Exactitud estricta ante adversarios?</strong> Las Vegas. · <strong>¿Velocidad extrema tolerando error $&lt; 10^{-24}$?</strong> Miller-Rabin / Karger.</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">19</span>
+          </div>
+
+          <aside class="notes">
+            Esta tabla resume todo lo que el docente evalúa por tema: teoría, funcionamiento, usos, aplicación real y justificación en el sílabo.
+          </aside>
+        </section>
+
+        <!-- 6.1 Mini-Quiz Interactivo (Slide 20) -->
+        <section>
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="eyebrow"><span class="eyebrow-num">07</span><span class="eyebrow-cat">EVALUACIÓN EN VIVO CON LA CLASE</span></span>
+              <h2>Mini-quiz interactivo de escenarios</h2>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="badge badge-ok" id="quiz-score">Puntaje: 0 / 4</span>
+              <button id="quiz-reset" class="btn-demo">Reiniciar Quiz</button>
+            </div>
+          </div>
+
+          <div class="grid-2 grow-fill" id="quiz-grid" style="align-content: stretch;">
+            <!-- Generado dinámicamente por demos.js -->
+          </div>
+
+          <div class="slide-footer">
+            <span>Algoritmos de Optimización y Probabilísticos · Terrones Medina Jorvinks Alexei</span>
+            <span class="slide-footer-num">20</span>
+          </div>
+
+          <aside class="notes">
+            Invita al profesor o compañeros a elegir las respuestas en pantalla para validar la comprensión de los 4 algoritmos.
+          </aside>
+        </section>
+
+      </section>
+
+      <!-- ================================================================
+           H7: CONCLUSIONES Y CIERRE (#0B192C) (Slide 21)
+           ================================================================ -->
+      <section class="theme-home theme-cover" data-background-color="#0B192C">
+        <div class="cover-grid">
+          <div class="cover-left">
+            <div class="cover-eyebrow">CIERRE</div>
+            <h2 class="cover-title-closing">Del espacio exacto a la fuerza de la aleatoriedad.</h2>
+
+            <div class="closing-points">
+              <div class="closing-point" style="--pt-color:#2DD4BF">
+                <strong>1. Podar es escalar (#38 B&amp;B):</strong> Una buena cota superior convierte búsquedas combinatorias intratables en problemas manejables sin ceder exactitud.
+              </div>
+              <div class="closing-point" style="--pt-color:#F59E0B">
+                <strong>2. Azar contra adversarios (#42 Las Vegas):</strong> Garantiza respuestas 100 % exactas transformando entradas patológicas en un tiempo esperado $E[T]$ confiable.
+              </div>
+              <div class="closing-point" style="--pt-color:#60A5FA">
+                <strong>3. Error controlado = potencia (#45 &amp; #44):</strong> Repetir pruebas probabilísticas simples amplifica la certeza hasta niveles industriales.
+              </div>
+            </div>
+
+            <div class="closing-aporte">
+              <strong>Aporte:</strong> saber cuándo pagar costo determinista por el óptimo y cuándo usar aleatorización para ganar velocidad verificable.
+            </div>
+
+            <div>
+              <span class="cover-amber-pill pill-lg">¡Gracias!</span>
+            </div>
+
+            <div class="cover-author-line" style="margin-top:4px;">
+              <span>Terrones Medina Jorvinks Alexei (N.° 10) — Análisis y Diseño de Algoritmos · Teclas: O (Mapa) · S (Notas) · F (Pantalla completa)</span>
+            </div>
+          </div>
+
+          <div class="cover-right">
+            <div class="cover-circle">
+              <svg viewBox="0 0 260 260" fill="none" aria-hidden="true">
+                <circle cx="42" cy="54" r="3.5" fill="#F59E0B" />
+                <circle cx="218" cy="196" r="4" fill="#2DD4BF" />
+                <circle cx="34" cy="176" r="3" fill="#CBD5E1" opacity="0.7" />
+                <!-- Grafo y escudo de certeza -->
+                <line x1="130" y1="68" x2="72" y2="146" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" />
+                <line x1="130" y1="68" x2="188" y2="146" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" />
+                <line x1="72" y1="146" x2="188" y2="146" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" />
+                <line x1="130" y1="68" x2="130" y2="196" stroke="#2DD4BF" stroke-width="2.5" stroke-dasharray="5 5" />
+                <circle cx="130" cy="68" r="18" fill="#0F766E" stroke="#2DD4BF" stroke-width="3" />
+                <circle cx="72" cy="146" r="15" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2.5" />
+                <circle cx="188" cy="146" r="15" fill="#B45309" stroke="#FCD34D" stroke-width="2.5" />
+                <circle cx="130" cy="196" r="20" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3" />
+                <path d="M122 196l6 6 11-12" stroke="#0B192C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="144" y="24" width="94" height="44" rx="10" fill="#FFFFFF" />
+                <text x="191" y="51" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#0F766E">100% / 4⁻ᵏ</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Cierra agradeciendo al profesor y compañeros. Recuerda que puedes abrir esta vista en cualquier navegador y usar S para ver las notas del presentador o ?print-pdf para exportarla a PDF.
+        </aside>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Reveal.js 5.1.0 & Plugins -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+
+  <!-- Simuladores interactivos -->
+  <script src="demos.js"></script>
+
+  <script>
+    Reveal.initialize({
+      hash: true,
+      width: 1280,
+      height: 720,
+      margin: 0.02,
+      minScale: 0.2,
+      maxScale: 2.0,
+      navigationMode: 'linear',
+      controlsLayout: 'edges',
+      transition: 'slide',
+      backgroundTransition: 'fade',
+      slideNumber: false,
+      progress: true,
+      center: false,
+      plugins: [RevealHighlight, RevealNotes, RevealMath.KaTeX]
+    }).then(() => {
+      if (window.AlgoDemos && typeof window.AlgoDemos.init === 'function') {
+        window.AlgoDemos.init();
+      }
+    });
+  </script>
+</body>
+</html>
